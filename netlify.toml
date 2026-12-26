@@ -1,0 +1,15 @@
+# Netlify configuration for the Kindora Next.js app.
+# Docs: https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 requires Node.js 20.9 or newer.
+  NODE_VERSION = "20"
+
+# Netlify's official Next.js runtime (OpenNext adapter).
+# Deliberately left unpinned so Netlify auto-updates it on every build.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
