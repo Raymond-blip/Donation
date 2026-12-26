@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Kindora brand palette */
+  --color-forest:      #153D35;
+  --color-forest-dark: #0e2b25;
+  --color-forest-mid:  #1f5547;
+  --color-sage:        #B8DCC9;
+  --color-sage-light:  #d4eddf;
+  --color-pale:        #E8EFE9;
+  --color-ivory:       #F8F8F4;
+  --color-charcoal:    #252B29;
+  --color-charcoal-mid:#3a4240;
+
+  /* Semantic aliases */
+  --color-background: var(--color-ivory);
+  --color-surface:    #ffffff;
+  --color-foreground: var(--color-charcoal);
+  --color-muted:      #6b7675;
+  --color-border:     #e2e8e4;
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Spacing & radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+/* Base reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-pale); }
+::-webkit-scrollbar-thumb { background: var(--color-sage); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-forest-mid); }
+
+/* Selection */
+::selection {
+  background-color: var(--color-sage);
+  color: var(--color-forest-dark);
+}
+
+/* Smooth image loading */
+img { max-width: 100%; height: auto; }
+
+/* ── Carousel & marquee animations ─────────────────────────────────────────── */
+
+/* Continuous horizontal ticker (list is rendered twice for a seamless loop) */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Hero slide text slides in from the right on each change */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-hero-in {
+  animation: hero-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-hero-in {
+    animation: none !important;
+  }
+}
